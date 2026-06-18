@@ -1,0 +1,50 @@
+/**
+ * Konami code easter egg.
+ * Drop this file into your app (import it once, e.g. in your app's entry
+ * point or root layout) or paste the contents into a <script> tag.
+ *
+ * Sequence: ↑ ↑ ↓ ↓ ← → ← → B A
+ */
+(function () {
+  const SEQUENCE = [
+    'ArrowUp', 'ArrowUp',
+    'ArrowDown', 'ArrowDown',
+    'ArrowLeft', 'ArrowRight',
+    'ArrowLeft', 'ArrowRight',
+    'b', 'a'
+  ];
+
+  const TEAM_NAME = 'Your Team'; // <- customize this
+
+  let progress = 0;
+
+  function onUnlock() {
+    // Customize what happens here. Defaults to a styled console message
+    // plus a quick screen-flash so it's noticeable without being disruptive.
+    console.log(
+      `%c🎮 SECRET LEVEL UNLOCKED — nice work, ${TEAM_NAME}!`,
+      'font-size:16px; font-weight:bold; color:#ffb000; background:#0b0e14; padding:6px 10px; border-radius:4px;'
+    );
+
+    document.body.style.transition = 'filter 0.15s';
+    document.body.style.filter = 'invert(1)';
+    setTimeout(() => {
+      document.body.style.filter = '';
+    }, 150);
+  }
+
+  window.addEventListener('keydown', (e) => {
+    const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+
+    if (key === SEQUENCE[progress]) {
+      progress++;
+      if (progress === SEQUENCE.length) {
+        onUnlock();
+        progress = 0;
+      }
+    } else {
+      // Allow restarting mid-sequence if the first key is pressed again
+      progress = key === SEQUENCE[0] ? 1 : 0;
+    }
+  });
+})();
